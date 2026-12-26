@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USMAN NEXUS - DSA Visualizer</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="app">
+<aside>
+<h1 class="logo">USMAN <span>NEXUS</span></h1>
+<p class="mut">DATA STRUCTURES &amp; ALGORITHMS VISUALIZER<br>Master DSA Visually.</p>
+<nav class="nav" id="nav"></nav>
+<div class="card"><b>Learning Streak</b><div class="num green">12 days</div><p class="mut">Keep learning, Usman!</p></div>
+</aside>
+<main>
+<div class="row"><input id="search" placeholder="Search topics..." oninput="filterTopics(this.value)" style="flex:1;max-width:340px"><button class="bg" onclick="show('arrays')">Start Visualizing</button></div>
+<div id="msg"></div>
+
+<section class="page active" id="page-dashboard">
+<div class="hero">
+<div class="heroBadge">INTERACTIVE DSA VISUALIZER</div>
+<h1 class="heroTitle">Welcome to<br><span class="cyan">USMAN</span> <span class="pink">NEXUS</span></h1>
+<p class="heroText">Master Data Structures &amp; Algorithms Visually. Arrays se Graphs tak, har topic ko live animation, step by step explanation aur complexity ke saath samjho.</p>
+<div class="row" style="justify-content:center">
+<button class="bc big" onclick="show('arrays')">Start Visualizing</button>
+<button class="bp big" onclick="show('learning')">Learning Center</button>
+<button class="bg big" onclick="show('race')">Algorithm Race Arena</button>
+</div>
+<div class="heroStats">
+<div><b>10</b><span>Topics</span></div><div><b>40+</b><span>Subtopics</span></div>
+<div><b>5</b><span>Sorting Algorithms</span></div><div><b>4</b><span>AVL Rotations</span></div>
+</div></div>
+<div class="grid">
+<div class="card"><div class="mut">Topics Covered</div><div class="num">10</div></div>
+<div class="card"><div class="mut">Visualizations Completed</div><div class="num pink" id="statViz">0</div></div>
+<div class="card"><div class="mut">Problems Solved</div><div class="num green" id="statSolved">0</div></div>
+<div class="card"><div class="mut">Learning Progress</div><div class="num" id="statProg">0%</div></div>
+</div>
+<h2>Explore Topics and Subtopics</h2>
+<div class="topics" id="topics"></div>
+</section>
+
+<section class="page" id="page-arrays"><h1>Arrays</h1><div class="subtopics">Subtopics: Traversal | Insertion | Deletion | Update | Search | Index Access O(1)</div>
+<div class="card"><div class="row">Value <input id="arrVal" type="number" value="60"> Index <input id="arrIdx" type="number" value="2"> Capacity <input id="arrCap" type="number" value="10"></div>
+<div class="row"><button class="bc" onclick="arrOp('append')">Append</button><button onclick="arrOp('insert')">Insert at Index</button><button onclick="arrOp('delete')">Delete at Index</button><button onclick="arrOp('update')">Update</button><button onclick="arrOp('search')">Search</button><button onclick="arrOp('sample')">Sample</button><button class="bp" onclick="arrOp('clear')">Clear</button></div>
+<p class="mut">Size <b id="arrSize"></b> / Capacity <b id="arrCapShow"></b></p></div>
+<div id="arrViz" class="viz"></div><div class="card"><div id="arrExp" class="mut"></div></div></section>
+
+<section class="page" id="page-lists"><h1>Linked Lists</h1><div class="subtopics">Subtopics: Singly | Doubly | Circular | Insert | Delete | Search | Reverse | Traverse</div>
+<div class="card"><div class="row"><select id="llType" onchange="llBuild(llArr());renderLL()"><option value="singly">Singly Linked List</option><option value="doubly">Doubly Linked List</option><option value="circular">Circular Linked List</option></select>
+Value <input id="llVal" type="number" value="25"> Position <input id="llPos" type="number" value="1"></div>
+<div class="row"><button class="bc" onclick="llOp('insBegin')">Insert Begin</button><button onclick="llOp('insEnd')">Insert End</button><button onclick="llOp('insPos')">Insert at Position</button><button onclick="llOp('delBegin')">Delete Begin</button><button onclick="llOp('delEnd')">Delete End</button><button onclick="llOp('delPos')">Delete at Position</button><button onclick="llOp('search')">Search</button><button onclick="llOp('reverse')">Reverse</button><button onclick="llOp('traverse')">Traverse</button><button onclick="llOp('sample')">Sample</button><button class="bp" onclick="llOp('clear')">Clear</button></div></div>
+<div id="llViz" class="viz"></div><div class="card"><div id="llExp" class="mut"></div></div></section>
+
+<section class="page" id="page-stack"><h1>Stack - LIFO</h1><div class="subtopics">Subtopics: PUSH | POP | PEEK | Overflow | Underflow | Undo, Browser Back, Function Calls</div>
+<div class="card"><div class="row">Value <input id="stackVal" type="number" value="50"> Capacity <input id="stackCap" type="number" value="6"></div>
+<div class="row"><button class="bc" onclick="stackOp('push')">PUSH</button><button onclick="stackOp('pop')">POP</button><button onclick="stackOp('peek')">PEEK</button><button onclick="stackOp('sample')">Sample</button><button class="bp" onclick="stackOp('clear')">CLEAR</button></div>
+<p class="mut">Size <b id="stackSize"></b> | TOP <b id="stackTop"></b></p></div>
+<div id="stackViz" class="viz"></div><div class="card"><div id="stackExp" class="mut"></div></div></section>
+
+<section class="page" id="page-queue"><h1>Queue - FIFO</h1><div class="subtopics">Subtopics: Linear Queue | Circular Queue | ENQUEUE | DEQUEUE | FRONT | REAR | Wraparound</div>
+<div class="card"><div class="row"><select id="qType" onchange="renderQ()"><option value="linear">Linear Queue</option><option value="circular">Circular Queue</option></select>
+Value <input id="qVal" type="number" value="50"> Capacity <input id="qCap" type="number" value="6"></div>
+<div class="row"><button class="bc" onclick="qOp('enq')">ENQUEUE</button><button onclick="qOp('deq')">DEQUEUE</button><button onclick="qOp('peekF')">PEEK FRONT</button><button onclick="qOp('peekR')">PEEK REAR</button><button onclick="qOp('sample')">Sample</button><button class="bp" onclick="qOp('clear')">CLEAR</button></div></div>
+<div id="qViz" class="viz"></div><div class="card"><div id="qExp" class="mut"></div></div></section>
+
+<section class="page" id="page-sorting"><h1>Sorting</h1><div class="subtopics">Subtopics: Bubble Sort | Selection Sort | Insertion Sort | Merge Sort | Quick Sort</div>
+<div class="card"><div class="row"><select id="sortAlgo" onchange="sortSetup()"><option>Bubble Sort</option><option>Selection Sort</option><option>Insertion Sort</option><option>Merge Sort</option><option>Quick Sort</option></select>
+<input id="sortInput" value="64,25,12,22,11" style="width:200px"><button class="bc" onclick="sortSetup()">Load Array</button><button onclick="sortRandom()">Randomize</button></div>
+<div class="row"><button class="bg" onclick="sortPlay()">Play</button><button onclick="sortPause()">Pause</button><button onclick="sortStep(1)">Next Step</button><button onclick="sortStep(-1)">Previous Step</button><button onclick="sortSetup()">Reset</button> Speed <input id="sortSpeed" type="range" min="150" max="1000" value="550"></div>
+<p class="mut">Comparisons <b id="sortComp">0</b> | Swaps <b id="sortSwap">0</b> | Step <b id="sortStepN">0</b></p></div>
+<div id="sortViz" class="viz"></div><div class="card"><div id="sortExp" class="mut"></div><div class="pseudo" id="sortPseudo"></div></div></section>
+
+<section class="page" id="page-searching"><h1>Searching</h1><div class="subtopics">Subtopics: Linear Search O(n) | Binary Search O(log n) | LOW, HIGH, MID</div>
+<div class="card"><div class="row"><select id="searchAlgo"><option>Linear Search</option><option>Binary Search</option></select>
+<input id="searchArr" value="3,7,12,18,24,31,42,56" style="width:220px"> Target <input id="searchTarget" type="number" value="18"></div>
+<div class="row"><button class="bc" onclick="runSearch()">Search</button><button onclick="sortFirst()">Sort First</button><button class="bg" onclick="searchStepBtn()">Next Step</button><button onclick="searchPrevBtn()">Previous Step</button></div></div>
+<div id="searchViz" class="viz"></div><div class="card"><div id="searchExp" class="mut"></div></div></section>
+
+<section class="page" id="page-trees"><h1>Trees</h1>
+<div class="subtopics">Subtopics: Binary Tree | BST | AVL Tree | LL Rotation | RR Rotation | LR Rotation | RL Rotation | Balance Factor | Inorder | Preorder | Postorder | Level Order</div>
+<div class="card"><div class="row">
+<select id="treeType"><option value="bst">Binary Search Tree</option><option value="avl">AVL Tree (Auto Balance)</option><option value="bt">Binary Tree</option></select>
+Value <input id="treeVal" type="number" value="10"></div>
+<div class="row">
+<button class="bc" onclick="treeOp('insert')">Insert</button>
+<button onclick="treeOp('delete')">Delete</button>
+<button onclick="treeOp('search')">Search</button>
+<button onclick="treeOp('min')">Minimum</button><button onclick="treeOp('max')">Maximum</button>
+<button onclick="treeOp('inorder')">Inorder</button><button onclick="treeOp('preorder')">Preorder</button>
+<button onclick="treeOp('postorder')">Postorder</button><button onclick="treeOp('level')">Level Order</button>
+<button onclick="treeOp('sample')">Sample BST</button>
+<button class="bp" onclick="treeOp('clear')">Clear</button></div>
+<div class="row"><b>AVL Rotation Demos:</b>
+<button class="bg" onclick="avlDemoCase('LL')">LL Demo</button>
+<button class="bg" onclick="avlDemoCase('RR')">RR Demo</button>
+<button class="bg" onclick="avlDemoCase('LR')">LR Demo</button>
+<button class="bg" onclick="avlDemoCase('RL')">RL Demo</button></div>
+<p class="mut">Ya khud test karo: AVL select karo, Clear dabao, phir LL ke liye 30,20,10 | RR ke liye 10,20,30 | LR ke liye 30,10,20 | RL ke liye 10,30,20 insert karo.</p></div>
+<div id="treeViz" class="viz"></div>
+<div class="card"><div id="treeExp" class="mut"></div><div id="treeSteps" class="pseudo"></div></div></section>
+
+<section class="page" id="page-graphs"><h1>Graphs</h1>
+<div class="subtopics">Subtopics: Weighted Graph | Unweighted Graph | Directed | Undirected | Vertices | Edges | BFS (Queue) | DFS (Stack)</div>
+<div class="card"><div class="row">
+<select id="gWeightType" onchange="renderGraph()"><option value="weighted">Weighted Graph</option><option value="unweighted">Unweighted Graph</option></select>
+<select id="gDir"><option value="undirected">Undirected</option><option value="directed">Directed</option></select></div>
+<div class="row">Vertex <input id="gVertex" placeholder="F" style="width:70px"><button onclick="graphOp('addV')">Add Vertex</button>
+From <input id="gFrom" placeholder="A" style="width:70px"> To <input id="gTo" placeholder="B" style="width:70px">
+Weight <input id="gW" type="number" value="5" style="width:70px"><button onclick="graphOp('addE')">Add Edge</button></div>
+<div class="row">Start <input id="gStart" placeholder="A" style="width:70px">
+<button class="bc" onclick="graphOp('bfs')">BFS</button><button onclick="graphOp('dfs')">DFS</button>
+<button onclick="graphOp('sample')">Sample Graph</button><button class="bp" onclick="graphOp('clear')">Clear</button></div></div>
+<div id="graphViz" class="viz"></div>
+<div class="card"><div id="graphExp" class="mut"></div><div id="graphAdj" class="pseudo"></div></div></section>
+
+<section class="page" id="page-hashing"><h1>Hashing</h1><div class="subtopics">Subtopics: Hash Function | Separate Chaining | Linear Probing | Collision | Load Factor | Tombstone</div>
+<div class="card"><div class="row"><select id="hashMode" onchange="renderHash()"><option value="chaining">Separate Chaining</option><option value="probing">Linear Probing</option></select>
+Table Size <input id="hashCap" type="number" value="7"> Key <input id="hashKey" type="number" value="15"></div>
+<div class="row"><button class="bc" onclick="hashOp('insert')">Insert Key</button><button onclick="hashOp('search')">Search Key</button><button onclick="hashOp('delete')">Delete Key</button><button onclick="hashOp('sample')">Sample</button><button class="bp" onclick="hashOp('clear')">Clear</button></div>
+<p class="mut">Load Factor <b id="hashLF"></b></p></div>
+<div id="hashViz" class="viz"></div><div class="card"><div id="hashExp" class="mut"></div></div></section>
+
+<section class="page" id="page-learning"><h1>Learning Center</h1><p class="mut">Har topic ki bari explanation: definition, example, working, complexity, applications aur viva questions.</p><div id="learnContent"></div></section>
+
+<section class="page" id="page-race"><h1>Algorithm Race Arena</h1>
+<div class="subtopics">Sorting Visual Race: Bubble vs Selection vs Insertion vs Merge vs Quick, ek screen par ek saath | Searching Race: Linear vs Binary</div>
+<div class="card"><h2>Sorting Visual Race</h2>
+<div class="row"><input id="raceInput" value="64,25,12,22,11,90,8,33" style="width:280px">
+<button class="bc" onclick="startVisualRace()">Start Visual Race</button>
+<button onclick="raceRandom()">Random Input</button>
+<button onclick="stopRace()">Stop Race</button></div>
+<div id="raceTrack"><p class="mut">Start Visual Race dabao, paanchon algorithms ek saath daudenge.</p></div>
+<div id="raceOut"></div></div>
+<div class="card"><h2>Searching Race</h2>
+<div class="row">Array <input id="raceSearchArr" value="3,7,12,18,24,31,42,56,67,89" style="width:280px">
+Target <input id="raceSearchTarget" type="number" value="56">
+<button class="bp" onclick="runSearchRace()">Start Searching Race</button></div>
+<div id="raceSearchOut"><p class="mut">Start Searching Race dabao, Linear aur Binary ka muqabla hoga.</p></div></div></section>
+
+<section class="page" id="page-complexity"><h1>Complexity Analysis</h1><div class="card">
+<table><tr><th>Topic</th><th>Best</th><th>Average</th><th>Worst</th><th>Space</th></tr>
+<tr><td>Array Access</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Linked List Search</td><td>O(1)</td><td>O(n)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>Stack / Queue</td><td>O(1)</td><td>O(1)</td><td>O(1)</td><td>O(n)</td></tr>
+<tr><td>Bubble / Selection / Insertion</td><td>O(n) / O(n^2) / O(n)</td><td>O(n^2)</td><td>O(n^2)</td><td>O(1)</td></tr>
+<tr><td>Merge / Quick</td><td>O(n log n)</td><td>O(n log n)</td><td>O(n log n) / O(n^2)</td><td>O(n) / O(log n)</td></tr>
+<tr><td>Linear / Binary Search</td><td>O(1)</td><td>O(n) / O(log n)</td><td>O(n) / O(log n)</td><td>O(1)</td></tr>
+<tr><td>BST Search</td><td>O(log n)</td><td>O(log n)</td><td>O(n)</td><td>O(n)</td></tr>
+<tr><td>AVL Search / Insert</td><td>O(log n)</td><td>O(log n)</td><td>O(log n)</td><td>O(n)</td></tr>
+<tr><td>BFS / DFS</td><td>O(V+E)</td><td>O(V+E)</td><td>O(V+E)</td><td>O(V)</td></tr>
+<tr><td>Hashing</td><td>O(1)</td><td>O(1)</td><td>O(n)</td><td>O(n)</td></tr></table></div></section>
+
+<section class="page" id="page-cheatsheets"><h1>Cheat Sheets</h1><div class="card"><p>Array O(1) | Stack LIFO | Queue FIFO | BST Left &lt; Root &lt; Right | AVL BF = -1, 0, 1 | LL Right Rotation | RR Left Rotation | Hash index = key % size | BFS Queue | DFS Stack</p><button onclick="window.print()">Print</button></div></section>
+<section class="page" id="page-bookmarks"><h1>Bookmarks</h1><div class="card"><div id="bmList"></div><div class="row"><input id="bmInput" placeholder="AVL Rotations"><button class="bc" onclick="addBookmark()">Add Bookmark</button></div></div></section>
+<section class="page" id="page-settings"><h1>Settings</h1><div class="card"><p class="mut">Theme: USMAN NEXUS neon charcoal</p><button onclick="msg('Settings saved')">Save Settings</button></div></section>
+<section class="page" id="page-help"><h1>Help</h1><div class="card"><p>Topic select karo, Sample dabao, value likho, operation dabao. AVL ke liye LL, RR, LR, RL Demo buttons dabao. Race Arena me Start Visual Race dabao.</p></div></section>
+
+</main></div>
+<script src="script.js"></script>
+</body></html>
